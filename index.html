@@ -2,22 +2,76 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="view"port" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="js/script.js"></script>
 </head>
-<body class="bg-gray-400 text-center">
-  <h1>My Calculator</h1>
-  <div id="calculator">
-    <input type="text" id="display" disabled>
- <!-- Buttons -->
-    <div id="buttons">
-      <!-- Row 1 -->
-      <button onclick="clearDisplay()">C</button>
-      <button onclick="appendValue('/')">÷</button>
-      <button onclick="appendValue('*')">×</button>
-      <button onclick="deleteLast()">⌫</button>
+<body class="flex items-center justify-center min-h-screen bg-purple-200 font-sans">
 
+
+<!-- Calculator container -->
+  <div class="bg-white p-6 rounded-3xl shadow-[7px_7px_15px_#c1a5d4,-7px_-7px_15px_#ffffff]">
+    <form class="grid grid-cols-4 gap-4 w-[340px]">
+        <!-- Display -->
+      <input 
+        type="text" 
+        id="display"
+        readonly
+        class="col-span-4 h-16 text-right text-3xl px-4 rounded-2xl bg-[#f0f8f8]
+               shadow-inner shadow-gray-300 focus:outline-none"
+
+               <!-- Row 1 -->
+      <button type="button" onclick="clearDisplay()" 
+        class="flex items-center justify-center h-14 rounded-full text-gray-700 
+               bg-gray-100 shadow-[5px_5px_10px_#d1d1d1,-5px_-5px_10px_#ffffff] 
+               active:shadow-inner">clr</button>
+
+                <button type="button" onclick="deleteLast()" 
+        class="flex items-center justify-center h-14 rounded-full text-gray-700 
+               bg-gray-100 shadow-[5px_5px_10px_#d1d1d1,-5px_-5px_10px_#ffffff] 
+               active:shadow-inner">DEL</button>
+
+               <button type="button" onclick="appendValue('%')" 
+        class="flex items-center justify-center h-14 rounded-full text-gray-700 
+               bg-gray-100 shadow-[5px_5px_10px_#d1d1d1,-5px_-5px_10px_#ffffff] 
+               active:shadow-inner">%</button>
+
+               <button type="button" onclick="appendValue('/')" 
+        class="flex items-center justify-center h-14 rounded-full text-gray-700 
+               bg-gray-100 shadow-[5px_5px_10px_#d1d1d1,-5px_-5px_10px_#ffffff] 
+               active:shadow-inner">/</button>
+<!-- Row 2 -->
+      <button type="button" onclick="appendValue('7')" class="num-btn">7</button>
+      <button type="button" onclick="appendValue('8')" class="num-btn">8</button>
+      <button type="button" onclick="appendValue('9')" class="num-btn">9</button>
+      <button type="button" onclick="appendValue('*')" class="num-btn">*</button>
+
+      <!-- Row 3 -->
+      <button type="button" onclick="appendValue('4')" class="num-btn">4</button>
+      <button type="button" onclick="appendValue('5')" class="num-btn">5</button>
+      <button type="button" onclick="appendValue('6')" class="num-btn">6</button>
+      <button type="button" onclick="appendValue('-')" class="num-btn">-</button>
+
+      <!-- Row 4 -->
+      <button type="button" onclick="appendValue('1')" class="num-btn">1</button>
+      <button type="button" onclick="appendValue('2')" class="num-btn">2</button>
+      <button type="button" onclick="appendValue('3')" class="num-btn">3</button>
+      <button type="button" onclick="appendValue('+')" class="num-btn">+</button>
+
+      <!-- Row 5 -->
+      <button type="button" onclick="appendValue('.')" class="num-btn">.</button>
+      <button type="button" onclick="appendValue('0')" class="num-btn">0</button>
+
+      <!-- Equal button spans 2 columns -->
+      <button type="button" onclick="calculateResult()" 
+        class="col-span-2 flex items-center justify-center h-14 rounded-full 
+               bg-pink-400 text-white font-bold 
+               shadow-[5px_5px_10px_#d1d1d1,-5px_-5px_10px_#ffffff] 
+               active:shadow-inner">=</button>
+    </form>
+    <script src="js/script.js"></script>
   </div>
+
 </body>
 </html>
